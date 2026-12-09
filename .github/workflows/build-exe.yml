@@ -1,0 +1,30 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Pobierz pliki projektu
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Zainstaluj zaleznosci
+        run: npm install
+
+      - name: Zbuduj plik .exe
+        run: npm run build-win
+
+      - name: Wyslij gotowy .exe jako artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: GazikFrTool-Windows-EXE
+          path: dist/*.exe
