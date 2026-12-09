@@ -5,6 +5,9 @@ on:
   push:
     branches: [ "main" ]
 
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -18,7 +21,9 @@ jobs:
           node-version: "20"
 
       - name: Zainstaluj zaleznosci
-        run: npm install
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Zbuduj plik .exe
         run: npm run build-win
@@ -28,3 +33,4 @@ jobs:
         with:
           name: GazikFrTool-Windows-EXE
           path: dist/*.exe
+          if-no-files-found: error
