@@ -1,0 +1,29 @@
+{
+  "name": "gazikfrtool-desktop",
+  "version": "1.2.0",
+  "description": "GazikFrTool — aplikacja na komputer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win --x64"
+  },
+  "author": "GazikCode",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "pl.gazikcode.gazikfrtool",
+    "productName": "GazikFrTool",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  }
+}
