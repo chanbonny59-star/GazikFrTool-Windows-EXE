@@ -7,6 +7,7 @@ on:
 
 env:
   CSC_IDENTITY_AUTO_DISCOVERY: "false"
+  WIN_CSC_LINK: ""
 
 jobs:
   build-windows:
@@ -20,17 +21,17 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Zainstaluj zaleznosci
-        env:
-          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
-        run: npm install --legacy-peer-deps --no-audit --no-fund
-
-      - name: Zbuduj plik .exe
-        run: npm run build-win
+      - name: Zainstaluj i zbuduj .exe
+        shell: pwsh
+        run: |
+          $pkg = Get-ChildItem -Recurse -Filter "package.json" | Select-Object -First 1
+          Set-Location $pkg.DirectoryName
+          npm install --no-audit --no-fund
+          npx electron-builder --win portable --x64 --config.win.signAndEditExecutable=false
 
       - name: Wyslij gotowy .exe jako artefakt
         uses: actions/upload-artifact@v4
         with:
           name: GazikFrTool-Windows-EXE
-          path: dist/*.exe
+          path: "**/dist/*.exe"
           if-no-files-found: error
